@@ -13,8 +13,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
+import { RateLimit } from '../common/guards/rate-limit.decorator.js';
 import { PlatformAdminService } from './platform-admin.service.js';
 import {
   PlatformAdminGuard,
@@ -42,7 +42,7 @@ export class PlatformAdminController {
 
   @Post('auth/login')
   @HttpCode(HttpStatus.OK)
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @RateLimit({ limit: 5, ttl: 60_000 })
   async login(
     @Body() input: PlatformLoginDto,
     @Req() request: Request,

@@ -11,8 +11,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
+import { RateLimit } from '../common/guards/rate-limit.decorator.js';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import type {
@@ -41,7 +41,7 @@ export class AuthController {
   ) {}
 
   @Post('register')
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @RateLimit({ limit: 5, ttl: 60_000 })
   async register(
     @Body() input: RegisterDto,
   ): Promise<{ message: string }> {
@@ -49,7 +49,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
-  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @RateLimit({ limit: 3, ttl: 60_000 })
   forgotPassword(
     @Body() input: ForgotPasswordDto,
   ): Promise<{ message: string }> {
@@ -57,7 +57,7 @@ export class AuthController {
   }
 
   @Post('reset-password')
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @RateLimit({ limit: 5, ttl: 60_000 })
   resetPassword(
     @Body() input: ResetPasswordDto,
   ): Promise<{ success: true }> {
@@ -66,7 +66,7 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @RateLimit({ limit: 5, ttl: 60_000 })
   async login(
     @Body() input: LoginDto,
     @Res({ passthrough: true }) response: Response,
