@@ -1,6 +1,6 @@
 import { h as useRouter, i as isAbsoluteHref, j as encodeRoutePath, s as sanitizeAnchorHref, r as resolveRouteObject, k as isRootedPath, n as navigateTo, l as useRuntimeConfig, d as useNuxtApp, m as nuxtLinkDefaults } from '../virtual/entry.mjs';
 import { defineComponent, resolveComponent, shallowRef, h, unref, computed } from 'vue';
-import { y as joinURL, L as parseQuery, M as hasProtocol, O as withTrailingSlash, P as withoutTrailingSlash } from '../_/nitro.mjs';
+import { C as joinURL, Q as parseQuery, R as hasProtocol, S as withTrailingSlash, T as withoutTrailingSlash } from '../_/nitro.mjs';
 
 // node_modules/nuxt/dist/app/components/nuxt-link.js
 var firstNonUndefined = (...args) => args.find((arg) => arg !== void 0);

@@ -149,77 +149,59 @@ rétention et les objectifs de reprise dépendent de l’hébergeur et doivent �
 configurés pour l’environnement de déploiement. Le tableau de bord se rafraîchit
 périodiquement; il n’utilise pas de WebSocket.
 
-## Préparer le déploiement : Vercel, Neon et API NestJS
+## Déploiement : Vercel (Nuxt et NestJS) avec Neon
 
-Le frontend Nuxt peut être déployé sur Vercel. L’API NestJS actuelle lance un
-serveur HTTP persistant (`app.listen()`); elle doit être hébergée sur un service
-Node.js (ou adaptée séparément aux fonctions Vercel). Neon héberge PostgreSQL,
-pas l’API. Aucun compte, projet, base ou déploiement n’est créé par ces étapes.
+Le frontend Nuxt et l’API NestJS sont déployés dans deux projets Vercel reliés
+au même dépôt. Le projet API utilise une fonction Node.js catch-all; le
+frontend passe par un relais serveur same-origin `/api`, afin que les cookies
+de session restent associés au domaine du frontend. Neon héberge PostgreSQL.
 
-### 1. Frontend Nuxt sur Vercel
+### Projet frontend
 
-Créer un projet Vercel en important le dépôt et garder le répertoire racine
-`app` (celui qui contient le `package.json` Nuxt). Le preset Nuxt détecte le
-framework et sa commande `npm run build`. Importer `.env.vercel.example` dans
-**Project Settings → Environment Variables**, puis remplacer
-`https://api.example.com/api` par l’URL HTTPS publique de l’API. Redéployer
-après avoir modifié les variables. Cette variable est publique et ne doit
-contenir aucun secret.
+Le projet Nuxt Vercel conserve le répertoire racine du dépôt (`./`), le preset
+Nuxt et la commande de build détectée (`npm run build`). Configurer
+`NUXT_PUBLIC_API_BASE_URL=/api` pour que les appels navigateur restent sur le
+domaine du frontend et `NUXT_API_ORIGIN` avec l’URL du projet API (sans suffixe
+`/api`). Le relais `server/api/[...path].ts` transmet les chemins et cookies à
+l’API. Utiliser `.env.vercel.example` comme modèle.
 
-### 2. API NestJS sur un hébergeur Node
+### Projet API
 
-Configurer un service Node dont le répertoire de travail est `app/backend`.
-Utiliser `npm ci && npm run build` pour la compilation et
-`npm run start:prod` pour démarrer. Définir les variables de
-`.env.neon.example` dans le gestionnaire de secrets de cet hébergeur, pas dans
-le projet frontend Vercel. Le contrôle de santé est `GET /api/health`.
+Créer un deuxième projet Vercel depuis le même dépôt avec le répertoire racine
+`backend`, le preset **Other**, et la commande de build `npm run build`. Laisser
+le répertoire de sortie vide : Vercel détecte `backend/api/[...path].js` comme
+fonction Node.js. Le démarrage de l’application NestJS est partagé entre le
+serveur local et cette fonction.
 
-### 3. Base PostgreSQL Neon et migrations
+Dans les variables d’environnement de ce projet API, configurer :
 
-Créer une base Neon dédiée à la production, puis remplacer les valeurs
-exemple dans `.env.neon.example` :
+- `DATABASE_URL` : URL Neon **pooled**, avec `sslmode=require`;
+- `JWT_SECRET` : secret aléatoire privé d’au moins 32 caractères;
+- `FRONTEND_ORIGIN` : origine exacte du frontend Vercel, sans chemin;
+- `NODE_ENV=production`;
+- `PUBLIC_APP_URL` : origine du frontend, si les liens de récupération par
+  e-mail doivent être activés.
 
-- `DATABASE_URL` : URL **pooled** de Neon pour les connexions de l’API;
-- `MIGRATION_DATABASE_URL` : URL directe (non pooled) pour exécuter les
-  migrations ponctuelles; si elle n’est pas renseignée, TypeORM utilise
-  `DATABASE_URL`;
-- `JWT_SECRET` : valeur aléatoire privée de 32 caractères minimum;
-- `FRONTEND_ORIGIN` : origine exacte du frontend, sans chemin, par exemple
-  `https://app.votredomaine.com`;
-- `PUBLIC_APP_URL` : URL HTTPS du frontend utilisée dans les liens e-mail.
+Ne pas configurer `PORT` sur Vercel Functions. Ne jamais placer ces secrets dans
+le projet frontend ni dans une variable `NUXT_PUBLIC_*`.
 
-Les deux URL Neon doivent garder `sslmode=require`. Avant le premier lancement,
-exécuter les migrations **une seule fois** contre la base Neon voulue, avec le
-fichier privé `app/backend/.env` complété :
+### Migrations Neon
 
-```powershell
-Set-Location app\backend
-npm ci
-npm run migration:run
-```
+Exécuter les migrations une seule fois depuis un environnement local sécurisé,
+avec `MIGRATION_DATABASE_URL` défini comme URL Neon **directe** (non pooled)
+dans `backend/.env`. Vérifier soigneusement l’hôte et le nom de la base avant
+d’exécuter `npm run db:migrate`; ne jamais utiliser la base historique
+`printflow`. L’URL directe de migration ne doit pas être ajoutée aux variables
+Vercel.
 
-Cette commande construit l’API puis applique les migrations TypeORM. Vérifier
-les URL et le nom de la base avant de la lancer : une migration de production
-ne doit jamais pointer vers `printflow` ou une base de développement. Créer le
-premier compte administrateur ensuite avec les variables `BOOTSTRAP_ADMIN_*`,
-puis `npm run bootstrap:admin`; retirer ces variables après la création.
-
-### 4. Domaine, cookies et e-mail
-
-Les sessions sont dans des cookies `HttpOnly`, `Secure` en production et
-`SameSite=Lax`. Pour éviter les blocages de cookies entre sites, utiliser un
-domaine commun, par exemple `app.votredomaine.com` sur Vercel et
-`api.votredomaine.com` pour l’API. Définir `FRONTEND_ORIGIN` à l’origine Vercel
-exacte utilisée et `NUXT_PUBLIC_API_BASE_URL` à l’URL API correspondante.
-Deux domaines indépendants (par exemple un `*.vercel.app` et un domaine API
-tiers) peuvent rendre les cookies de session inopérants; le fonctionnement
-réel doit être vérifié en HTTPS après configuration du domaine.
+Déployer d’abord le projet API et relever son URL Vercel. La renseigner comme
+`NUXT_API_ORIGIN` dans le projet frontend; garder `NUXT_PUBLIC_API_BASE_URL=/api`.
+Redéployer le frontend. Vérifier ensuite `GET /api/health`, l’authentification
+avec cookies et les logs d’exécution des deux projets.
 
 La récupération par e-mail est facultative. Une fois le fournisseur SMTP choisi,
 configurer `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
-`SMTP_PASSWORD` et `SMTP_FROM` uniquement dans les secrets de l’API. Ne jamais
-placer `DATABASE_URL`, `JWT_SECRET` ou les informations SMTP dans une variable
-`NUXT_PUBLIC_*`, dans le projet frontend Vercel ou dans le dépôt.
+`SMTP_PASSWORD` et `SMTP_FROM` uniquement dans les secrets du projet API.
 
 ## Commandes de validation
 

@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
+    apiOrigin: process.env.NUXT_API_ORIGIN ?? 'http://localhost:4000',
     public: {
       apiBaseUrl:
         process.env.NUXT_PUBLIC_API_BASE_URL ??

@@ -1,32 +1,8 @@
-import { NestFactory } from '@nestjs/core';
-import cookieParser from 'cookie-parser';
 import { ConfigService } from '@nestjs/config';
-import { ValidationPipe } from '@nestjs/common';
-import { json, urlencoded } from 'express';
-import { AppModule } from './app.module.js';
+import { createApplication } from './application.js';
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule, { bodyParser: false });
+    const app = await createApplication();
     const config = app.get(ConfigService);
-    const allowedOrigins = new Set(config
-        .getOrThrow('FRONTEND_ORIGIN')
-        .split(',')
-        .map((origin) => origin.trim())
-        .filter(Boolean));
-    app.setGlobalPrefix('api');
-    app.use(json({ limit: '2mb' }));
-    app.use(urlencoded({ extended: true, limit: '2mb' }));
-    app.use(cookieParser());
-    app.enableCors({
-        origin: (origin, callback) => {
-            callback(null, !origin || allowedOrigins.has(origin));
-        },
-        credentials: true,
-    });
-    app.useGlobalPipes(new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-    }));
     const port = Number(config.get('PORT') ?? 4000);
     if (!Number.isInteger(port) || port < 1 || port > 65_535) {
         throw new Error('PORT must be a valid TCP port.');
