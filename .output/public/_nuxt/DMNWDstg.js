@@ -1,0 +1,1 @@
+import{n as e,t}from"#entry";import{C as n,Y as r}from"./Coxg6Y01.js";var i={};function a(t,i){let a=e;return r(),n(a)}var o=t(i,[[`render`,a]]);export{o as default};

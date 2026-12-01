@@ -1,0 +1,1 @@
+import{x as e}from"./Coxg6Y01.js";import{i as t,o as n}from"#entry";function r(){let r=n(),i=t();return{role:e(()=>r.user.value?.requiresCompanyContext===!0?i.current.value?.membership.role??null:r.user.value?.role??null)}}export{r as t};

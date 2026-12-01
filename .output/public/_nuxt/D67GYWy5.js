@@ -1,0 +1,1 @@
+import{t as e}from"./BxcGta90.js";import{n as t}from"./Bxh-hGPH.js";import{C as n,N as r,Y as i}from"./Coxg6Y01.js";var a=r({__name:`index`,setup(r){return t({title:`Gestion de stock | PrintFlow`}),(t,r)=>{let a=e;return i(),n(a)}}});export{a as default};

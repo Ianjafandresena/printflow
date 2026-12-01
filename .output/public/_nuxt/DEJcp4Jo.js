@@ -1,0 +1,1 @@
+import{Bt as e,Lt as t,N as n,T as r,Y as i,w as a}from"./Coxg6Y01.js";var o=Object.assign(n({__name:`InlineNotice`,props:{message:{},kind:{default:`info`}},setup(n){return(o,s)=>n.message?(i(),r(`p`,{key:0,class:t([`inline-notice`,n.kind]),role:`status`},e(n.message),3)):a(``,!0)}}),{__name:`InlineNotice`});export{o as t};

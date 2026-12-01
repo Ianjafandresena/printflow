@@ -14,6 +14,7 @@
     "lint": "oxlint --type-aware src/",
     "migration:run": "npm run build && typeorm migration:run -d dist/database/data-source.js",
     "bootstrap:admin": "npm run build && node dist/database/bootstrap-admin.js",
+    "provision:platform-admin": "npm run build && node dist/database/provision-platform-admin.js",
     "promote:admin": "npm run build && node dist/database/promote-admin.js",
     "reset:admin-password": "npm run build && node dist/database/reset-admin-password.js",
     "test": "vitest run",

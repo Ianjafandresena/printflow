@@ -1,0 +1,29 @@
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from '../auth/auth.module.js';
+import { ActivityLogController } from './activity-log.controller.js';
+import { ActivityLogInterceptor } from './activity-log.interceptor.js';
+import { ActivityLog } from './entities/activity-log.entity.js';
+import { ActivityLogService } from './activity-log.service.js';
+let ActivityLogModule = class ActivityLogModule {
+};
+ActivityLogModule = __decorate([
+    Module({
+        imports: [TypeOrmModule.forFeature([ActivityLog]), AuthModule],
+        controllers: [ActivityLogController],
+        providers: [
+            ActivityLogService,
+            { provide: APP_INTERCEPTOR, useClass: ActivityLogInterceptor },
+        ],
+        exports: [ActivityLogService],
+    })
+], ActivityLogModule);
+export { ActivityLogModule };
+//# sourceMappingURL=activity-log.module.js.map

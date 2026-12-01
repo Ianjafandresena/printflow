@@ -1,0 +1,1 @@
+function e(e){let t=typeof e==`string`?Number(e):e;return Number.isFinite(t)?`${new Intl.NumberFormat(`fr-FR`,{maximumFractionDigits:2}).format(t)} Ar`:`—`}function t(e,t={dateStyle:`medium`}){let n=e instanceof Date?e:new Date(e);return Number.isNaN(n.getTime())?`—`:new Intl.DateTimeFormat(`fr-FR`,t).format(n)}export{e as n,t};

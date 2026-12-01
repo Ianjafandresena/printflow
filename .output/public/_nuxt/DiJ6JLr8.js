@@ -1,0 +1,1 @@
+import{c as e}from"./DLIprEyC.js";import{N as t,at as n}from"./Coxg6Y01.js";var r=t({__name:`statistiques`,async setup(t){let r,i;return[r,i]=n(()=>e(`/`,{redirectCode:301})),await r,i(),()=>{}}});export{r as default};

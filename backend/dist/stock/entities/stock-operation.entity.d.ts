@@ -1,0 +1,36 @@
+import type { Relation } from 'typeorm';
+import { StockOperationLine } from './stock-operation-line.entity.js';
+import { StockLocation } from './stock-location.entity.js';
+export type StockOperationType = 'SALE' | 'REFUND' | 'RECEIPT' | 'ADJUSTMENT' | 'MANUAL_ENTRY' | 'INTERNAL_CONSUMPTION' | 'PRODUCTION_CONSUMPTION' | 'LOSS' | 'EXPIRY' | 'SUPPLIER_RETURN' | 'CUSTOMER_RETURN' | 'OTHER' | 'TRANSFER' | 'INVENTORY_ADJUSTMENT' | 'OPENING_BALANCE' | 'REVERSAL';
+export type StockOperationStatus = 'DRAFT' | 'POSTED' | 'CANCELLED' | 'REVERSED';
+export declare class StockOperation {
+    id: string;
+    companyId: string | null;
+    reference: string;
+    type: StockOperationType;
+    status: StockOperationStatus;
+    idempotencyKey: string | null;
+    sourceType: string | null;
+    sourceId: string | null;
+    sourceReference: string | null;
+    sourceLocationId: string | null;
+    destinationLocationId: string | null;
+    destination: string | null;
+    reason: string | null;
+    comment: string | null;
+    createdById: string;
+    createdByMembershipId: string | null;
+    reversedFromId: string | null;
+    locationId: string | null;
+    location: Relation<StockLocation> | null;
+    supplierId: string | null;
+    purchaseReceiptId: string | null;
+    validatedById: string | null;
+    validatedByMembershipId: string | null;
+    validatedAt: Date | null;
+    cancelledById: string | null;
+    cancelledByMembershipId: string | null;
+    cancelledAt: Date | null;
+    createdAt: Date;
+    lines: Relation<StockOperationLine[]>;
+}

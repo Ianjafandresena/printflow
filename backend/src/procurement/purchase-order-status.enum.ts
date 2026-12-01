@@ -1,6 +1,0 @@
-export enum PurchaseOrderStatus {
-  SUBMITTED = 'SUBMITTED',
-  CONFIRMED = 'CONFIRMED',
-  RECEIVED = 'RECEIVED',
-  CANCELLED = 'CANCELLED',
-}

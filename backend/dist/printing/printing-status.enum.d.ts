@@ -1,0 +1,8 @@
+export declare enum PrintingJobStatus {
+    PENDING = "PENDING",
+    IN_PROGRESS = "IN_PROGRESS",
+    COMPLETED = "COMPLETED",
+    DELIVERED = "DELIVERED",
+    CANCELLED = "CANCELLED",
+    REFUNDED = "REFUNDED"
+}
