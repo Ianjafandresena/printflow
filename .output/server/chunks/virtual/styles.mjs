@@ -1,8 +1,8 @@
 const interopDefault = r => r.default || r || [];
 const styles = {
   "pages/entreprises.vue": () => import('../build/entreprises-styles.dA0Puvu2.mjs').then(interopDefault),
-  "pages/plateforme/index.vue": () => import('../build/index-styles.BCiihczN.mjs').then(interopDefault),
   "pages/inscription.vue": () => import('../build/inscription-styles.C4A15cpe.mjs').then(interopDefault),
+  "pages/plateforme/index.vue": () => import('../build/index-styles.BCiihczN.mjs').then(interopDefault),
   "../node_modules/nuxt/dist/app/components/error-404.vue": () => import('../build/error-404-styles.BF-pIkoo.mjs').then(interopDefault),
   "../node_modules/nuxt/dist/app/components/error-500.vue": () => import('../build/error-500-styles.BipnMLxW.mjs').then(interopDefault),
   "components/StockWorkspace.vue": () => import('../build/StockWorkspace-styles.BgfxHkiR.mjs').then(interopDefault),
