@@ -1,6 +1,8 @@
 import { getVercelExpressApp } from '../dist/vercel-app.js';
+import { restoreApiRequestPath } from './request-path.js';
 
 export default async function handler(request, response) {
+  restoreApiRequestPath(request);
   const app = await getVercelExpressApp();
   return new Promise((resolve, reject) => {
     const cleanup = () => {

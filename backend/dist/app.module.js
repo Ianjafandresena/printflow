@@ -8,8 +8,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { RateLimitGuard } from './common/guards/rate-limit.guard.js';
 import { AuthModule } from './auth/auth.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { PrintingModule } from './printing/printing.module.js';
@@ -51,7 +51,6 @@ AppModule = __decorate([
                     return environment;
                 },
             }),
-            ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
             TypeOrmModule.forRootAsync({
                 inject: [ConfigService],
                 useFactory: (config) => ({
@@ -90,7 +89,7 @@ AppModule = __decorate([
             ActivityLogModule,
         ],
         controllers: [HealthController],
-        providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+        providers: [{ provide: APP_GUARD, useClass: RateLimitGuard }],
     })
 ], AppModule);
 export { AppModule };

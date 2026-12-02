@@ -169,9 +169,11 @@ l’API. Utiliser `.env.vercel.example` comme modèle.
 
 Créer un deuxième projet Vercel depuis le même dépôt avec le répertoire racine
 `backend`, le preset **Other**, et la commande de build `npm run build`. Laisser
-le répertoire de sortie vide : Vercel détecte `backend/api/[...path].js` comme
-fonction Node.js. Le démarrage de l’application NestJS est partagé entre le
-serveur local et cette fonction.
+le répertoire de sortie vide : Vercel détecte `backend/api/index.js` comme
+fonction Node.js. Le fichier `backend/vercel.json` réécrit tous les chemins
+`/api/*` vers ce point d’entrée pour que les routes NestJS imbriquées soient
+également transmises. Le démarrage de l’application NestJS est partagé entre
+le serveur local et cette fonction.
 
 Dans les variables d’environnement de ce projet API, configurer :
 

@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Req, Res, UnauthorizedException, UseGuards, } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Throttle } from '@nestjs/throttler';
+import { RateLimit } from '../common/guards/rate-limit.decorator.js';
 import { PlatformAdminService } from './platform-admin.service.js';
 import { PlatformAdminGuard, } from './platform-admin.guard.js';
 import { PlatformLoginDto } from './dto/platform-login.dto.js';
@@ -83,7 +83,7 @@ let PlatformAdminController = class PlatformAdminController {
 __decorate([
     Post('auth/login'),
     HttpCode(HttpStatus.OK),
-    Throttle({ default: { limit: 5, ttl: 60_000 } }),
+    RateLimit({ limit: 5, ttl: 60_000 }),
     __param(0, Body()),
     __param(1, Req()),
     __param(2, Res({ passthrough: true })),

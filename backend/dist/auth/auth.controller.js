@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post, Req, Res, UseGuards, } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Throttle } from '@nestjs/throttler';
+import { RateLimit } from '../common/guards/rate-limit.decorator.js';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -74,7 +74,7 @@ let AuthController = class AuthController {
 };
 __decorate([
     Post('register'),
-    Throttle({ default: { limit: 5, ttl: 60_000 } }),
+    RateLimit({ limit: 5, ttl: 60_000 }),
     __param(0, Body()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [RegisterDto]),
@@ -82,7 +82,7 @@ __decorate([
 ], AuthController.prototype, "register", null);
 __decorate([
     Post('forgot-password'),
-    Throttle({ default: { limit: 3, ttl: 60_000 } }),
+    RateLimit({ limit: 3, ttl: 60_000 }),
     __param(0, Body()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [ForgotPasswordDto]),
@@ -90,7 +90,7 @@ __decorate([
 ], AuthController.prototype, "forgotPassword", null);
 __decorate([
     Post('reset-password'),
-    Throttle({ default: { limit: 5, ttl: 60_000 } }),
+    RateLimit({ limit: 5, ttl: 60_000 }),
     __param(0, Body()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [ResetPasswordDto]),
@@ -99,7 +99,7 @@ __decorate([
 __decorate([
     Post('login'),
     HttpCode(HttpStatus.OK),
-    Throttle({ default: { limit: 5, ttl: 60_000 } }),
+    RateLimit({ limit: 5, ttl: 60_000 }),
     __param(0, Body()),
     __param(1, Res({ passthrough: true })),
     __metadata("design:type", Function),
